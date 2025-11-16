@@ -1,0 +1,129 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<main class="main">
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Contact</h2>
+      <p>If you're looking for someone who's reliable, easy to work with, and committed to leading and growing
+        with every project, let's connect!
+      </p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-5">
+          <div class="info-box" data-aos="fade-up" data-aos-delay="200">
+            <h3>Contact Info</h3>
+            <p>Call or send an email, I'm active.</p>
+
+            <div class="info-item" data-aos="fade-up" data-aos-delay="300">
+              <div class="icon-box">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div class="content">
+                <h4>Our Location</h4>
+                <p>Tamale Ghana</p>
+                <p>Tamale Metro NT0000</p>
+              </div>
+            </div>
+
+            <div class="info-item" data-aos="fade-up" data-aos-delay="400">
+              <div class="icon-box">
+                <i class="bi bi-telephone"></i>
+              </div>
+              <div class="content">
+                <h4>Phone Number</h4>
+                <p>+233 24 033 8541</p>
+                <p>+233 20 709 5318</p>
+              </div>
+            </div>
+
+            <div class="info-item" data-aos="fade-up" data-aos-delay="500">
+              <div class="icon-box">
+                <i class="bi bi-envelope"></i>
+              </div>
+              <div class="content">
+                <h4>Email Address</h4>
+                <p>info@example.com</p>
+                <p>amandelangabird@gmail.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-lg-7">
+          <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
+            <h3>Get In Touch</h3>
+            <p>Fill out your infor below and I'll get back to you in no time.
+            </p>
+            <form method="POST" data-aos="fade-up" data-aos-delay="200">
+              <div class="row gy-4">
+                {% csrf_token %}
+                <div class="col-md-6">
+                  {{ form.name }}
+                </div>
+
+                <div class="col-md-6 ">
+                  {{ form.email }}
+                </div>
+
+                <div class="col-12">
+                  {{ form.subject }}
+                </div>
+
+                <div class="col-12">
+                  {{ form.message }}
+                </div>
+                <button type="submit" class="btn" id="toast">Send Message</button>
+              </div>
+
+          </div>
+          </form>
+
+        </div>
+      </div>
+
+<!-- Toast Container -->
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 50">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="toast align-items-center text-bg-primary border-0 show" role="alert" aria-live="assertive" aria-atomic="true" id="toastMessage">
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                {{ message }}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+      </div>
+
+    </div>
+
+  </section><!-- /Contact Section -->
+
+  <!-- Auto-show the toast with JavaScript -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const toastElList = [].slice.call(document.querySelectorAll('.toast'))
+            toastElList.map(function (toastEl) {
+                const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+                toast.show();
+            });
+        });
+    </script>
+
+</main>
+{% endblock %}

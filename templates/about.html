@@ -1,0 +1,91 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+ <main class="main">
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Intro + Photo -->
+        <div class="row align-items-center justify-content-between gy-5 mb-5">
+          <div class="col-lg-7" data-aos="fade-right" data-aos-delay="150">
+            <div class="intro-content">
+              <span class="eyebrow">Hello there</span>
+              <h2 class="headline">Hi, I'm Abdul-Matin - a Freelance software engineer with a passion for building clean, efficient and user friendly digital Solutions.</h2>
+              <p class="lead">
+                I specialize in developing web and mobile applications using modern tools and frameworks like (eg. Python, Django, React, MySql, Flutter) And
+                and I'm constantly exploring new techologies to stay ahead in the ever-evolving world of software development.
+              </p>
+              <p>
+                I care deeply about writing maintainable code, understanding the "why" behind the build and delivering work that
+                aligns with each client's unique goals. Whether you are a founder with vision or a team needing technical support, I'm always
+                excited to collaborate and bring ideas to life.
+
+                Let's build something great together.
+              </p>
+
+              <div class="cta-group">
+                <a href="#portfolio" class="btn-ghost">
+                  View My Work <i class="bi bi-arrow-up-right"></i>
+                </a>
+                <a href="{% url 'download_resume' 'resume_pic.png' %}" class="link-underline">
+                  View Resume <i class="bi bi-download"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="250">
+            <figure class="profile-figure text-center text-lg-end">
+              <img src="{% static 'img/profile/profile.png' %}" alt="Portrait of Alex" class="img-fluid profile-photo">
+            </figure>
+          </div>
+        </div>
+        <!-- End Intro + Photo -->
+
+        <!-- Skills Grid -->
+        <div class="mb-5">
+          <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+              <div class="skill-item">
+                <i class="bi bi-layout-text-window"></i>
+                <h3>UI/UX</h3>
+                <p>Develop responsive front-end interface with HTML5, Bootstrap, CSS for enhancing user experience across devices.</p>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="180">
+              <div class="skill-item">
+                <i class="bi bi-code-slash"></i>
+                <h3>Python Django</h3>
+                <p>For a scalable backend providing various user functions through the app.</p>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+              <div class="skill-item">
+                <i class="bi bi-lightbulb"></i>
+                <h3>Databases</h3>
+                <p>MySQL, MongoDB for storing user-centric informations and details.</p>
+              </div>
+            </div>
+
+
+        <!-- Quote -->
+        <blockquote class="personal-quote text-center mb-5" data-aos="fade-down" data-aos-delay="200">
+          <p>"Building clean and meaningful experiences through thoughtful code and quiet design."</p>
+        </blockquote>
+        <!-- End Quote -->
+
+      </div>
+
+    </section><!-- /About Section -->
+
+  </main>
+{% endblock %}
